@@ -1,1 +1,2 @@
+- New app icon (it was a placeholder)
 - The app no longer asks for internet access. It never used it.
