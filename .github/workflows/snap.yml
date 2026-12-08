@@ -1,0 +1,87 @@
+name: Snap
+
+# Builds the Snap Store package for amd64 and arm64, installs it and checks that it
+# starts. On version tags it is also released to the stable channel, once the
+# SNAPCRAFT_STORE_CREDENTIALS secret is set (from `snapcraft export-login`).
+on:
+  push:
+    tags: ['v*']
+    # Branch pushes run only when the snap build changes; tag pushes always run.
+    branches: ['**']
+    paths:
+      - 'snap/**'
+      - 'src-tauri/**'
+      - '.github/workflows/snap.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snap:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: snapcore/action-build@v1
+        id: build
+
+      - name: Smoke test (install the snap and start it)
+        run: |
+          set -eu
+          sudo snap install --dangerous "${{ steps.build.outputs.snap }}"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb imagemagick dbus >/dev/null
+          Xvfb :99 -screen 0 1280x800x24 &
+          export DISPLAY=:99
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          sudo mkdir -p "$XDG_RUNTIME_DIR"
+          sudo chown "$(id -u):$(id -g)" "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          sleep 2
+          dbus-run-session -- snap run scrambled-net > app.log 2>&1 &
+          sleep 30
+          import -window root "smoke-test-${{ matrix.arch }}.png"
+          cat app.log
+          if ! pgrep -f 'usr/bin/scrambled-net' >/dev/null; then
+            echo 'Scrambled Net is not running 30 seconds after starting it'
+            exit 1
+          fi
+          echo 'Scrambled Net is running'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scrambled-net-snap-${{ matrix.arch }}
+          path: ${{ steps.build.outputs.snap }}
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smoke-test-${{ matrix.arch }}
+          path: |
+            smoke-test-${{ matrix.arch }}.png
+            app.log
+          if-no-files-found: ignore
+
+      - name: Check for Snap Store credentials
+        id: store
+        run: echo "configured=${{ secrets.SNAPCRAFT_STORE_CREDENTIALS != '' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Release to the Snap Store (version tags only)
+        if: startsWith(github.ref, 'refs/tags/v') && steps.store.outputs.configured == 'true'
+        uses: snapcore/action-publish@v1
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        with:
+          snap: ${{ steps.build.outputs.snap }}
+          release: stable

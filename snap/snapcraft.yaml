@@ -1,0 +1,85 @@
+# Snap Store package: the Tauri app (src-tauri/) built for Linux, where it shows the
+# game's web build in a WebKitGTK window. Built by .github/workflows/snap.yml.
+name: scrambled-net
+title: Scrambled Net
+base: core24
+adopt-info: scrambled-net
+summary: Rotate the cable tiles to connect every computer to the server
+description: |
+  Scrambled Net is a simple puzzle game which requires you to sort out the connections in a computer network, so that all the terminals are connected to the server. The network is made up of tiles, and while all the tiles are in the right place, they have been rotated randomly into a useless mess.
+
+  You need to rotate individual tiles to re-connect the network. Tiles which are connected to the server are shown highlighted. When all terminals are connected, you've won.
+
+  Play with the mouse, touch or keyboard: click a tile to rotate it, and right-click it (or press L) to lock it in place. There are no ads, no tracking and no data collection.
+
+  Features:
+
+  - Five difficulty levels, from Novice to Insane
+  - Retro and Modern themes
+  - Light and dark mode, following the desktop or chosen in Settings
+  - Sound effects
+  - Available in 39 languages
+  - Works offline
+license: GPL-3.0-only
+website: https://scrambled.searra.de
+source-code: https://github.com/JSearra/ScrambledNet-Webapp
+issues: https://github.com/JSearra/ScrambledNet-Webapp/issues
+icon: public/assets/logo.png
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+  arm64:
+
+# WebKitGTK starts its helper processes from the path it was built with.
+layout:
+  /usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/webkit2gtk-4.1:
+    bind: $SNAP/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/webkit2gtk-4.1
+
+apps:
+  scrambled-net:
+    command: usr/bin/scrambled-net
+    desktop: usr/share/applications/scrambled-net.desktop
+    extensions: [gnome]
+    # The gnome extension adds the desktop, display and graphics interfaces.
+    plugs:
+      - audio-playback
+
+parts:
+  scrambled-net:
+    plugin: dump
+    source: .
+    build-snaps:
+      - node/24/stable
+      - rustup/latest/stable
+    build-packages:
+      - build-essential
+      - pkg-config
+      - libwebkit2gtk-4.1-dev
+      - libssl-dev
+      - librsvg2-dev
+      - python3-pil
+    stage-packages:
+      - libwebkit2gtk-4.1-0
+    override-build: |
+      set -eu
+      craftctl set version="$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
+      rustup default stable
+      npm ci
+      npm run build
+      python3 windows/make_assets.py public/assets/logo.png "$CRAFT_PART_BUILD/build/windows/Assets" src-tauri/icons/icon.ico
+      npx --yes @tauri-apps/cli@2.13.0 build --no-bundle
+
+      install -Dm755 src-tauri/target/release/scrambled-net "$CRAFT_PART_INSTALL/usr/bin/scrambled-net"
+      install -Dm644 /dev/stdin "$CRAFT_PART_INSTALL/usr/share/applications/scrambled-net.desktop" <<'DESKTOP'
+      [Desktop Entry]
+      Type=Application
+      Name=Scrambled Net
+      Comment=Rotate the cable tiles to connect every computer to the server
+      Exec=scrambled-net
+      Icon=${SNAP}/meta/gui/icon.png
+      Categories=Game;LogicGame;
+      Keywords=puzzle;network;logic;
+      StartupWMClass=scrambled-net
+      DESKTOP
