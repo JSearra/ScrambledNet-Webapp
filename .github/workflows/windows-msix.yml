@@ -1,6 +1,6 @@
 name: Windows MSIX
 
-# Builds the Microsoft Store package (an unsigned .msixbundle for x64 and arm64; the
+# Builds the Microsoft Store package (an unsigned .msixbundle for x64, x86 and arm64; the
 # Store signs it) and checks that a test-signed copy installs and starts.
 on:
   push:
@@ -46,8 +46,8 @@ jobs:
           pip install pillow==12.*
           python windows/make_assets.py public/assets/logo.png build/windows/Assets src-tauri/icons/icon.ico
 
-      - name: Add the ARM64 Rust target
-        run: rustup target add aarch64-pc-windows-msvc
+      - name: Add the x86 and ARM64 Rust targets
+        run: rustup target add i686-pc-windows-msvc aarch64-pc-windows-msvc
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -56,6 +56,7 @@ jobs:
       - name: Build the executables
         run: |
           npx --yes @tauri-apps/cli@2.13.0 build --no-bundle --target x86_64-pc-windows-msvc
+          npx --yes @tauri-apps/cli@2.13.0 build --no-bundle --target i686-pc-windows-msvc
           npx --yes @tauri-apps/cli@2.13.0 build --no-bundle --target aarch64-pc-windows-msvc
 
       - name: Package

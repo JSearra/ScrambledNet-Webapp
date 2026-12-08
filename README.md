@@ -58,7 +58,7 @@ The Windows version is a small [Tauri](https://tauri.app) app (`src-tauri/`) tha
 
 The GitHub Actions workflow `.github/workflows/windows-msix.yml` builds the Store package on every `v*` tag, on manual runs (**Actions → Windows MSIX → Run workflow**), and on branch pushes that change the Windows build:
 1. builds the web app and generates the package images and app icon from `public/assets/logo.png` (`windows/make_assets.py`),
-2. builds `scrambled-net.exe` for x64 and arm64,
+2. builds `scrambled-net.exe` for x64, x86 (32-bit Windows 10) and arm64,
 3. packs them with the manifest `windows/AppxManifest.xml` into an unsigned `ScrambledNet_<version>.0.msixbundle` (`windows/package.ps1`); the Store signs it,
 4. installs a test-signed copy on the runner, starts it and saves a screenshot.
 

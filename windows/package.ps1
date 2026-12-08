@@ -4,12 +4,13 @@
 #   npm run build
 #   python windows/make_assets.py public/assets/logo.png build/windows/Assets src-tauri/icons/icon.ico
 #   npx @tauri-apps/cli build --no-bundle --target x86_64-pc-windows-msvc
+#   npx @tauri-apps/cli build --no-bundle --target i686-pc-windows-msvc
 #   npx @tauri-apps/cli build --no-bundle --target aarch64-pc-windows-msvc
 #
 # The bundle is unsigned: the Store signs it. To install it locally, sign a copy
 # with a certificate whose subject matches the manifest's Publisher.
 param(
-    [string[]]$Architectures = @('x64', 'arm64'),
+    [string[]]$Architectures = @('x64', 'x86', 'arm64'),
     [string]$OutDir = 'build/windows',
     # Raise this to resubmit the same game version with a different package.
     [ValidateRange(0, 99)][int]$Revision = 0
@@ -49,7 +50,7 @@ $packaging = $cfg.SelectSingleNode('/resources/packaging')
 if ($packaging) { [void]$cfg.resources.RemoveChild($packaging) }
 $cfg.Save((Resolve-Path $priConfig))
 
-$triples = @{ x64 = 'x86_64-pc-windows-msvc'; arm64 = 'aarch64-pc-windows-msvc' }
+$triples = @{ x64 = 'x86_64-pc-windows-msvc'; x86 = 'i686-pc-windows-msvc'; arm64 = 'aarch64-pc-windows-msvc' }
 $msixDir = Join-Path $OutDir 'msix'
 Remove-Item $msixDir -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory $msixDir | Out-Null
