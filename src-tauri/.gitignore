@@ -1,0 +1,4 @@
+/target/
+/gen/
+# Generated from public/assets/logo.png by windows/make_assets.py
+/icons/

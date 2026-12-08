@@ -1,0 +1,107 @@
+name: Windows MSIX
+
+# Builds the Microsoft Store package (an unsigned .msixbundle for x64 and arm64; the
+# Store signs it) and checks that a test-signed copy installs and starts.
+on:
+  push:
+    tags: ['v*']
+    # Branch pushes run only when the Windows build changes; tag pushes always run.
+    branches: ['**']
+    paths:
+      - 'src-tauri/**'
+      - 'windows/**'
+      - '.github/workflows/windows-msix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  msix:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Build the web app
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Generate the package images and app icon
+        run: |
+          pip install pillow==12.*
+          python windows/make_assets.py public/assets/logo.png build/windows/Assets src-tauri/icons/icon.ico
+
+      - name: Add the ARM64 Rust target
+        run: rustup target add aarch64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Build the executables
+        run: |
+          npx --yes @tauri-apps/cli@2.13.0 build --no-bundle --target x86_64-pc-windows-msvc
+          npx --yes @tauri-apps/cli@2.13.0 build --no-bundle --target aarch64-pc-windows-msvc
+
+      - name: Package
+        shell: pwsh
+        run: ./windows/package.ps1
+
+      - name: Smoke test (install a test-signed x64 copy and start it)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          [xml]$manifest = Get-Content windows/AppxManifest.xml
+          $publisher = $manifest.Package.Identity.Publisher
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature `
+            -FriendlyName 'Scrambled Net CI test' -CertStoreLocation Cert:\CurrentUser\My `
+            -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+          Export-Certificate -Cert $cert -FilePath build/windows/test.cer | Out-Null
+          Import-Certificate -FilePath build/windows/test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+
+          $msix = Get-ChildItem build/windows/msix/*_x64.msix | Select-Object -First 1
+          Copy-Item $msix.FullName build/windows/test.msix
+          $signtool = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\signtool.exe' |
+            Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
+          & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint build/windows/test.msix
+          if ($LASTEXITCODE -ne 0) { throw 'signtool failed' }
+
+          Add-AppxPackage build/windows/test.msix
+          $package = Get-AppxPackage $manifest.Package.Identity.Name
+          Write-Host "Installed $($package.PackageFullName)"
+          Start-Process "shell:AppsFolder\$($package.PackageFamilyName)!ScrambledNet"
+          Start-Sleep -Seconds 20
+
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+          [System.Drawing.Graphics]::FromImage($bitmap).CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+          $bitmap.Save("$PWD\build\windows\smoke-test.png")
+
+          $process = Get-Process scrambled-net -ErrorAction SilentlyContinue
+          if (-not $process) { throw 'Scrambled Net is not running 20 seconds after starting it' }
+          Write-Host "Running: pid $($process.Id), WebView2 processes: $((Get-Process msedgewebview2 -ErrorAction SilentlyContinue).Count)"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ScrambledNet-msixbundle
+          path: build/windows/*.msixbundle
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smoke-test-screenshot
+          path: build/windows/smoke-test.png
+          if-no-files-found: ignore
