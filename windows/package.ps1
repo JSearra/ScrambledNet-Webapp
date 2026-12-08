@@ -10,14 +10,20 @@
 # with a certificate whose subject matches the manifest's Publisher.
 param(
     [string[]]$Architectures = @('x64', 'arm64'),
-    [string]$OutDir = 'build/windows'
+    [string]$OutDir = 'build/windows',
+    # Raise this to resubmit the same game version with a different package.
+    [ValidateRange(0, 99)][int]$Revision = 0
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
-# The Store needs four version parts, with the last one 0.
-$version = (Get-Content package.json -Raw | ConvertFrom-Json).version + '.0'
+# The Store needs four version parts with the last one 0, and never accepts a version
+# twice. Game version X.Y.Z becomes X.Y.(Z*100 + Revision).0, e.g. 1.3.2 -> 1.3.200.0.
+$gameVersion = [version](Get-Content package.json -Raw | ConvertFrom-Json).version
+$version = '{0}.{1}.{2}.0' -f $gameVersion.Major, $gameVersion.Minor, ($gameVersion.Build * 100 + $Revision)
+Write-Host "Game version $gameVersion, package version $version"
+
 
 $sdkBin = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' |
     Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1 | ForEach-Object Directory

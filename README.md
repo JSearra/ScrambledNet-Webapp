@@ -62,7 +62,7 @@ The GitHub Actions workflow `.github/workflows/windows-msix.yml` builds the Stor
 3. packs them with the manifest `windows/AppxManifest.xml` into an unsigned `ScrambledNet_<version>.0.msixbundle` (`windows/package.ps1`); the Store signs it,
 4. installs a test-signed copy on the runner, starts it and saves a screenshot.
 
-Download the bundle from the run's **ScrambledNet-msixbundle** artifact. The version comes from `package.json`, so bump it for every submission.
+Download the bundle from the run's **ScrambledNet-msixbundle** artifact. The package version comes from `package.json`: game version X.Y.Z becomes X.Y.(Z×100).0, e.g. 1.3.2 → 1.3.200.0. The Store never accepts the same version twice, so to resubmit the same game version with a changed package, run the workflow manually with a higher **revision** (1.3.201.0, …).
 
 ### Prerequisites
 - **Partner Center**: a product with the reserved name "Scrambled Net". Its *Package/Identity Name*, *Publisher ID* (`CN=...`) and *Publisher display name* (Product management → Product identity) are in `windows/AppxManifest.xml`.

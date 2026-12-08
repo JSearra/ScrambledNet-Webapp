@@ -1,0 +1,236 @@
+{
+  "en": {
+    "controls": "Play with the mouse, touch or keyboard: click a tile to rotate it, and right-click it (or press L) to lock it in place. There are no ads, no tracking and no data collection.",
+    "short": "Rotate the cable tiles to connect every computer to the server. A relaxing network puzzle with five difficulty levels, from Novice to Insane.",
+    "features": ["Five difficulty levels, from Novice to Insane", "Retro and Modern themes", "Light and dark mode, following Windows or chosen in Settings", "Sound effects", "Mouse, touch and keyboard controls", "Available in 39 languages", "Works offline"],
+    "keywords": ["puzzle", "network", "logic", "brain teaser", "rotate tiles", "offline"]
+  },
+  "af": {
+    "controls": "Speel met die muis, aanraking of sleutelbord: klik op 'n teël om dit te draai, en regsklik daarop (of druk L) om dit vas te sluit. Geen advertensies, geen opsporing en geen data-insameling nie.",
+    "short": "Draai die kabelteëls om elke rekenaar aan die bediener te koppel. 'n Ontspannende netwerkraaisel met vyf moeilikheidsvlakke, van Beginner tot Waansinnig.",
+    "features": ["Vyf moeilikheidsvlakke, van Beginner tot Waansinnig", "Retro- en Modern-temas", "Ligte en donker modus, volgens Windows of gekies in Instellings", "Klankeffekte", "Muis-, raak- en sleutelbordkontroles", "Beskikbaar in 39 tale", "Werk vanlyn"],
+    "keywords": ["raaisel", "netwerk", "logika", "breinkraker", "draai teëls", "vanlyn"]
+  },
+  "ar": {
+    "controls": "العب باستخدام الفأرة أو اللمس أو لوحة المفاتيح: انقر على مربع لتدويره، وانقر عليه بزر الفأرة الأيمن (أو اضغط L) لتثبيته في مكانه. لا إعلانات ولا تتبع ولا جمع للبيانات.",
+    "short": "دوّر مربعات الكابلات لتوصيل كل حاسوب بالخادم. لغز شبكات مريح بخمسة مستويات صعوبة، من مبتدئ إلى جنوني.",
+    "features": ["خمسة مستويات صعوبة، من مبتدئ إلى جنوني", "مظهران: كلاسيكي وعصري", "وضع فاتح وداكن، يتبع Windows أو يُختار من الإعدادات", "مؤثرات صوتية", "التحكم بالفأرة واللمس ولوحة المفاتيح", "متوفرة بـ 39 لغة", "تعمل دون اتصال بالإنترنت"],
+    "keywords": ["لغز", "شبكة", "منطق", "ألغاز ذهنية", "تدوير المربعات", "دون اتصال"]
+  },
+  "bg": {
+    "controls": "Играйте с мишка, докосване или клавиатура: щракнете върху плочка, за да я завъртите, и щракнете с десния бутон (или натиснете L), за да я заключите. Без реклами, без проследяване и без събиране на данни.",
+    "short": "Завъртайте плочките с кабели, за да свържете всеки компютър със сървъра. Спокоен мрежов пъзел с пет нива на трудност – от Новак до Лудница.",
+    "features": ["Пет нива на трудност – от Новак до Лудница", "Теми Ретро и Модерна", "Светъл и тъмен режим – според Windows или избран в Настройки", "Звукови ефекти", "Управление с мишка, докосване и клавиатура", "Достъпна на 39 езика", "Работи офлайн"],
+    "keywords": ["пъзел", "мрежа", "логика", "главоблъсканица", "въртене на плочки", "офлайн"]
+  },
+  "ca": {
+    "controls": "Juga amb el ratolí, la pantalla tàctil o el teclat: fes clic en una peça per girar-la i fes-hi clic amb el botó dret (o prem L) per bloquejar-la. Sense anuncis, sense seguiment i sense recollida de dades.",
+    "short": "Gira les peces de cable per connectar tots els ordinadors al servidor. Un trencaclosques de xarxes relaxant amb cinc nivells de dificultat, de Novell a Bogeria.",
+    "features": ["Cinc nivells de dificultat, de Novell a Bogeria", "Temes Retro i Modern", "Mode clar i fosc, segons Windows o triat a Configuració", "Efectes de so", "Controls amb ratolí, tàctil i teclat", "Disponible en 39 idiomes", "Funciona sense connexió"],
+    "keywords": ["trencaclosques", "xarxa", "lògica", "enigma", "girar peces", "sense connexió"]
+  },
+  "cs": {
+    "controls": "Hrajte myší, dotykem nebo klávesnicí: kliknutím dílek otočíte, kliknutím pravým tlačítkem (nebo klávesou L) ho zamknete na místě. Žádné reklamy, žádné sledování a žádný sběr dat.",
+    "short": "Otáčejte dílky s kabely a připojte každý počítač k serveru. Odpočinkový síťový hlavolam s pěti úrovněmi obtížnosti, od Nováček po Šílenec.",
+    "features": ["Pět úrovní obtížnosti, od Nováček po Šílenec", "Motivy Retro a Moderní", "Světlý a tmavý režim podle Windows nebo zvolený v Nastavení", "Zvukové efekty", "Ovládání myší, dotykem i klávesnicí", "Dostupné ve 39 jazycích", "Funguje offline"],
+    "keywords": ["hlavolam", "síť", "logika", "logická hra", "otáčení dílků", "offline"]
+  },
+  "da": {
+    "controls": "Spil med mus, touch eller tastatur: klik på en brik for at dreje den, og højreklik på den (eller tryk på L) for at låse den fast. Ingen reklamer, ingen sporing og ingen dataindsamling.",
+    "short": "Drej kabelbrikkerne, så alle computere bliver forbundet til serveren. Et afslappende netværkspuslespil med fem sværhedsgrader, fra Begynder til Vanvittig.",
+    "features": ["Fem sværhedsgrader, fra Begynder til Vanvittig", "Temaerne Retro og Moderne", "Lys og mørk tilstand, der følger Windows eller vælges under Indstillinger", "Lydeffekter", "Styring med mus, touch og tastatur", "Fås på 39 sprog", "Virker offline"],
+    "keywords": ["puslespil", "netværk", "logik", "hjernevrider", "drej brikker", "offline"]
+  },
+  "de": {
+    "controls": "Spiele mit Maus, Touch oder Tastatur: Klicke auf eine Kachel, um sie zu drehen, und klicke sie mit der rechten Maustaste an (oder drücke L), um sie festzusetzen. Keine Werbung, kein Tracking und keine Datenerfassung.",
+    "short": "Drehe die Kabelkacheln, bis jeder Computer mit dem Server verbunden ist. Ein entspannendes Netzwerk-Puzzle mit fünf Schwierigkeitsstufen, von Anfänger bis Wahnsinn.",
+    "features": ["Fünf Schwierigkeitsstufen, von Anfänger bis Wahnsinn", "Designs Retro und Modern", "Heller und dunkler Modus, nach Windows oder in den Optionen gewählt", "Soundeffekte", "Steuerung mit Maus, Touch und Tastatur", "In 39 Sprachen verfügbar", "Funktioniert offline"],
+    "keywords": ["Puzzle", "Netzwerk", "Logik", "Denkspiel", "Kacheln drehen", "offline"]
+  },
+  "el": {
+    "controls": "Παίξτε με ποντίκι, αφή ή πληκτρολόγιο: κάντε κλικ σε ένα πλακίδιο για να το περιστρέψετε και δεξί κλικ (ή πατήστε L) για να το κλειδώσετε στη θέση του. Χωρίς διαφημίσεις, χωρίς παρακολούθηση και χωρίς συλλογή δεδομένων.",
+    "short": "Περιστρέψτε τα πλακίδια με τα καλώδια για να συνδέσετε κάθε υπολογιστή με τον διακομιστή. Ένας χαλαρωτικός γρίφος δικτύου με πέντε επίπεδα δυσκολίας, από Αρχάριος έως Τρέλα.",
+    "features": ["Πέντε επίπεδα δυσκολίας, από Αρχάριος έως Τρέλα", "Θέματα Ρετρό και Μοντέρνο", "Φωτεινή και σκούρα λειτουργία, σύμφωνα με τα Windows ή από τις Ρυθμίσεις", "Ηχητικά εφέ", "Χειρισμός με ποντίκι, αφή και πληκτρολόγιο", "Διαθέσιμο σε 39 γλώσσες", "Λειτουργεί εκτός σύνδεσης"],
+    "keywords": ["γρίφος", "δίκτυο", "λογική", "σπαζοκεφαλιά", "περιστροφή πλακιδίων", "εκτός σύνδεσης"]
+  },
+  "es": {
+    "controls": "Juega con el ratón, la pantalla táctil o el teclado: haz clic en una pieza para girarla y haz clic derecho sobre ella (o pulsa L) para bloquearla. Sin anuncios, sin rastreo y sin recopilación de datos.",
+    "short": "Gira las piezas de cable para conectar todos los ordenadores al servidor. Un relajante rompecabezas de redes con cinco niveles de dificultad, de Novato a Demencial.",
+    "features": ["Cinco niveles de dificultad, de Novato a Demencial", "Temas Retro y Moderno", "Modo claro y oscuro, según Windows o elegido en Ajustes", "Efectos de sonido", "Controles con ratón, táctil y teclado", "Disponible en 39 idiomas", "Funciona sin conexión"],
+    "keywords": ["rompecabezas", "red", "lógica", "acertijo", "girar piezas", "sin conexión"]
+  },
+  "et": {
+    "controls": "Mängi hiire, puute või klaviatuuriga: klõpsa ruudul, et seda pöörata, ja paremklõpsa sellel (või vajuta L), et see paigale lukustada. Reklaame, jälgimist ega andmete kogumist pole.",
+    "short": "Pööra kaabliruute, et ühendada iga arvuti serveriga. Lõõgastav võrgumõistatus viie raskusastmega (Algaja kuni Hullumeelne).",
+    "features": ["Viis raskusastet: Algaja kuni Hullumeelne", "Teemad Retro ja Moodne", "Hele ja tume režiim, Windowsi järgi või valitav menüüs Seaded", "Heliefektid", "Juhtimine hiire, puute ja klaviatuuriga", "Saadaval 39 keeles", "Töötab võrguühenduseta"],
+    "keywords": ["mõistatus", "võrk", "loogika", "nuputamine", "ruutude pööramine", "võrguühenduseta"]
+  },
+  "fa": {
+    "controls": "با ماوس، لمس یا صفحه‌کلید بازی کنید: روی یک کاشی کلیک کنید تا بچرخد و با کلیک راست (یا فشردن L) آن را در جای خود قفل کنید. بدون تبلیغات، بدون ردیابی و بدون جمع‌آوری داده.",
+    "short": "کاشی‌های کابل را بچرخانید تا همهٔ رایانه‌ها به سرور وصل شوند. یک معمای شبکهٔ آرامش‌بخش با پنج سطح دشواری، از تازه‌کار تا دیوانه‌وار.",
+    "features": ["پنج سطح دشواری، از تازه‌کار تا دیوانه‌وار", "پوسته‌های رترو و مدرن", "حالت روشن و تیره، مطابق Windows یا قابل انتخاب در تنظیمات", "جلوه‌های صوتی", "کنترل با ماوس، لمس و صفحه‌کلید", "در دسترس به ۳۹ زبان", "کار بدون اینترنت"],
+    "keywords": ["معما", "شبکه", "منطق", "بازی فکری", "چرخاندن کاشی", "آفلاین"]
+  },
+  "fi": {
+    "controls": "Pelaa hiirellä, kosketuksella tai näppäimistöllä: napsauta laattaa kääntääksesi sitä ja napsauta sitä hiiren oikealla painikkeella (tai paina L) lukitaksesi sen paikalleen. Ei mainoksia, ei seurantaa eikä tietojen keräämistä.",
+    "short": "Käännä kaapelilaattoja, kunnes jokainen tietokone on yhdistetty palvelimeen. Rentouttava verkkopulmapeli, jossa on viisi vaikeustasoa Aloittelijasta Hulluun.",
+    "features": ["Viisi vaikeustasoa Aloittelijasta Hulluun", "Retro- ja Moderni-teemat", "Vaalea ja tumma tila Windowsin mukaan tai Asetuksista valittuna", "Äänitehosteet", "Ohjaus hiirellä, kosketuksella ja näppäimistöllä", "Saatavilla 39 kielellä", "Toimii ilman verkkoyhteyttä"],
+    "keywords": ["pulmapeli", "verkko", "logiikka", "aivopähkinä", "laattojen kääntäminen", "offline"]
+  },
+  "fr": {
+    "controls": "Jouez à la souris, au tactile ou au clavier : cliquez sur une tuile pour la faire pivoter, et faites un clic droit dessus (ou appuyez sur L) pour la verrouiller. Pas de publicité, pas de pistage et aucune collecte de données.",
+    "short": "Faites pivoter les tuiles de câbles pour relier chaque ordinateur au serveur. Un puzzle de réseau relaxant avec cinq niveaux de difficulté, de Débutant à Démentiel.",
+    "features": ["Cinq niveaux de difficulté, de Débutant à Démentiel", "Thèmes Rétro et Moderne", "Mode clair et sombre, selon Windows ou choisi dans les Paramètres", "Effets sonores", "Contrôles à la souris, au tactile et au clavier", "Disponible en 39 langues", "Fonctionne hors ligne"],
+    "keywords": ["puzzle", "réseau", "logique", "casse-tête", "pivoter les tuiles", "hors ligne"]
+  },
+  "ga": {
+    "controls": "Imir leis an luch, le tadhall nó leis an méarchlár: cliceáil ar thíl chun í a rothlú, agus deaschliceáil uirthi (nó brúigh L) chun í a ghlasáil ina háit. Gan fógraí, gan rianú agus gan bailiú sonraí.",
+    "short": "Rothlaigh na tíleanna cábla chun gach ríomhaire a nascadh leis an bhfreastalaí. Puzal líonra suaimhneach le cúig leibhéal deacrachta, ó Nóibhíseach go Craiceáilte.",
+    "features": ["Cúig leibhéal deacrachta, ó Nóibhíseach go Craiceáilte", "Téamaí Retro agus Nua-aimseartha", "Mód geal agus dorcha, de réir Windows nó roghnaithe sna Socruithe", "Maisíochtaí fuaime", "Rialuithe luiche, tadhaill agus méarchláir", "Ar fáil i 39 teanga", "Oibríonn sé as líne"],
+    "keywords": ["puzal", "líonra", "loighic", "tomhas", "tíleanna a rothlú", "as líne"]
+  },
+  "hr": {
+    "controls": "Igrajte mišem, dodirom ili tipkovnicom: kliknite pločicu da biste je okrenuli, a desnim klikom (ili tipkom L) zaključajte je na mjestu. Bez oglasa, bez praćenja i bez prikupljanja podataka.",
+    "short": "Okrećite pločice s kabelima kako biste svako računalo spojili s poslužiteljem. Opuštajuća mrežna zagonetka s pet razina težine, od Početnik do Ludo.",
+    "features": ["Pet razina težine, od Početnik do Ludo", "Teme Retro i Moderno", "Svijetli i tamni način, prema Windowsima ili odabran u Postavkama", "Zvučni efekti", "Upravljanje mišem, dodirom i tipkovnicom", "Dostupno na 39 jezika", "Radi izvanmrežno"],
+    "keywords": ["zagonetka", "mreža", "logika", "mozgalica", "okretanje pločica", "izvanmrežno"]
+  },
+  "hu": {
+    "controls": "Játssz egérrel, érintéssel vagy billentyűzettel: kattints egy lapkára az elforgatásához, és kattints rá jobb gombbal (vagy nyomd meg az L-t) a rögzítéséhez. Nincs reklám, nincs követés és nincs adatgyűjtés.",
+    "short": "Forgasd el a kábeles lapkákat, hogy minden számítógép a szerverhez csatlakozzon. Pihentető hálózati kirakós öt nehézségi szinttel, a Kezdőtől az Őrültig.",
+    "features": ["Öt nehézségi szint, a Kezdőtől az Őrültig", "Retró és Modern téma", "Világos és sötét mód, a Windows szerint vagy a Beállításokban választva", "Hanghatások", "Irányítás egérrel, érintéssel és billentyűzettel", "39 nyelven érhető el", "Offline is működik"],
+    "keywords": ["kirakós", "hálózat", "logika", "fejtörő", "lapkák forgatása", "offline"]
+  },
+  "id": {
+    "controls": "Mainkan dengan mouse, sentuhan, atau keyboard: klik petak untuk memutarnya, lalu klik kanan (atau tekan L) untuk menguncinya di tempat. Tanpa iklan, tanpa pelacakan, dan tanpa pengumpulan data.",
+    "short": "Putar petak kabel untuk menghubungkan setiap komputer ke server. Teka-teki jaringan yang santai dengan lima tingkat kesulitan, dari Pemula hingga Gila.",
+    "features": ["Lima tingkat kesulitan, dari Pemula hingga Gila", "Tema Retro dan Modern", "Mode terang dan gelap, mengikuti Windows atau dipilih di Pengaturan", "Efek suara", "Kontrol mouse, sentuhan, dan keyboard", "Tersedia dalam 39 bahasa", "Bisa dimainkan secara offline"],
+    "keywords": ["teka-teki", "jaringan", "logika", "asah otak", "putar petak", "offline"]
+  },
+  "it": {
+    "controls": "Gioca con mouse, touch o tastiera: fai clic su una tessera per ruotarla e fai clic destro su di essa (o premi L) per bloccarla. Niente pubblicità, niente tracciamento e nessuna raccolta di dati.",
+    "short": "Ruota le tessere dei cavi per collegare ogni computer al server. Un rilassante rompicapo di reti con cinque livelli di difficoltà, da Principiante a Folle.",
+    "features": ["Cinque livelli di difficoltà, da Principiante a Folle", "Temi Retrò e Moderno", "Modalità chiara e scura, come in Windows o scelta nelle Opzioni", "Effetti sonori", "Controlli con mouse, touch e tastiera", "Disponibile in 39 lingue", "Funziona offline"],
+    "keywords": ["rompicapo", "rete", "logica", "enigma", "ruotare tessere", "offline"]
+  },
+  "ja": {
+    "controls": "マウス、タッチ、キーボードで遊べます。タイルをクリックすると回転し、右クリック（または L キー）でその場に固定できます。広告なし、トラッキングなし、データ収集もありません。",
+    "short": "ケーブルのタイルを回転させて、すべてのコンピューターをサーバーにつなげましょう。初級から超難関まで 5 段階の難易度がある、リラックスできるネットワークパズルです。",
+    "features": ["初級から超難関まで 5 段階の難易度", "レトロとモダンのテーマ", "ライトモードとダークモード（Windows に合わせるか、設定で選択）", "効果音", "マウス、タッチ、キーボード操作に対応", "39 言語に対応", "オフラインでプレイ可能"],
+    "keywords": ["パズル", "ネットワーク", "ロジック", "頭の体操", "タイル回転", "オフライン"]
+  },
+  "ko": {
+    "controls": "마우스, 터치 또는 키보드로 플레이하세요. 타일을 클릭하면 회전하고, 마우스 오른쪽 버튼으로 클릭하면(또는 L 키) 제자리에 고정됩니다. 광고, 추적, 데이터 수집이 없습니다.",
+    "short": "케이블 타일을 회전해 모든 컴퓨터를 서버에 연결하세요. 초급부터 극악까지 다섯 가지 난이도를 갖춘 편안한 네트워크 퍼즐입니다.",
+    "features": ["초급부터 극악까지 다섯 가지 난이도", "레트로 및 모던 테마", "라이트 및 다크 모드(Windows 설정을 따르거나 설정에서 선택)", "효과음", "마우스, 터치, 키보드 조작", "39개 언어 지원", "오프라인 플레이 지원"],
+    "keywords": ["퍼즐", "네트워크", "논리", "두뇌 게임", "타일 회전", "오프라인"]
+  },
+  "lt": {
+    "controls": "Žaiskite pele, lietimu arba klaviatūra: spustelėkite plytelę, kad ją pasuktumėte, o spustelėję dešiniuoju pelės mygtuku (arba paspaudę L) užfiksuokite ją vietoje. Jokių reklamų, jokio sekimo ir jokio duomenų rinkimo.",
+    "short": "Sukite kabelių plyteles, kad kiekvienas kompiuteris būtų prijungtas prie serverio. Atpalaiduojantis tinklo galvosūkis su penkiais sunkumo lygiais – nuo „Naujokas“ iki „Beprotiškas“.",
+    "features": ["Penki sunkumo lygiai – nuo „Naujokas“ iki „Beprotiškas“", "Temos „Retro“ ir „Moderni“", "Šviesus ir tamsus režimas – pagal Windows arba pasirenkamas nustatymuose", "Garso efektai", "Valdymas pele, lietimu ir klaviatūra", "Prieinama 39 kalbomis", "Veikia be interneto"],
+    "keywords": ["galvosūkis", "tinklas", "logika", "mįslė", "plytelių sukimas", "be interneto"]
+  },
+  "lv": {
+    "controls": "Spēlējiet ar peli, skārienu vai tastatūru: noklikšķiniet uz flīzes, lai to pagrieztu, un noklikšķiniet ar peles labo pogu (vai nospiediet L), lai to nofiksētu vietā. Bez reklāmām, bez izsekošanas un bez datu vākšanas.",
+    "short": "Grieziet kabeļu flīzes, lai katru datoru savienotu ar serveri. Relaksējoša tīkla mīkla ar pieciem grūtības līmeņiem – no “Iesācējs” līdz “Traks”.",
+    "features": ["Pieci grūtības līmeņi – no “Iesācējs” līdz “Traks”", "Motīvi “Retro” un “Moderns”", "Gaišais un tumšais režīms – pēc Windows vai izvēlēts iestatījumos", "Skaņas efekti", "Vadība ar peli, skārienu un tastatūru", "Pieejama 39 valodās", "Darbojas bezsaistē"],
+    "keywords": ["mīkla", "tīkls", "loģika", "prāta mežģis", "flīžu griešana", "bezsaistē"]
+  },
+  "ms": {
+    "controls": "Main dengan tetikus, sentuhan atau papan kekunci: klik jubin untuk memutarnya, dan klik kanan padanya (atau tekan L) untuk menguncinya di tempatnya. Tiada iklan, tiada penjejakan dan tiada pengumpulan data.",
+    "short": "Putar jubin kabel untuk menyambungkan setiap komputer ke pelayan. Teka-teki rangkaian yang santai dengan lima tahap kesukaran, dari Baharu hingga Gila.",
+    "features": ["Lima tahap kesukaran, dari Baharu hingga Gila", "Tema Retro dan Moden", "Mod cerah dan gelap, mengikut Windows atau dipilih dalam Tetapan", "Kesan bunyi", "Kawalan tetikus, sentuhan dan papan kekunci", "Tersedia dalam 39 bahasa", "Boleh dimainkan di luar talian"],
+    "keywords": ["teka-teki", "rangkaian", "logik", "asah minda", "putar jubin", "luar talian"]
+  },
+  "mt": {
+    "controls": "Ilgħab bil-maws, bil-mess jew bit-tastiera: ikklikkja fuq maduma biex iddawwarha, u kklikkja fuqha bil-lemin (jew agħfas L) biex tissakkarha f'postha. L-ebda reklam, l-ebda traċċar u l-ebda ġbir ta' data.",
+    "short": "Dawwar il-madum tal-kejbils biex tqabbad kull kompjuter mas-server. Puzzle tan-network rilassanti b'ħames livelli ta' diffikultà, minn Novizz sa Miġnun.",
+    "features": ["Ħames livelli ta' diffikultà, minn Novizz sa Miġnun", "Temi Retro u Modern", "Modalità ċara u skura, skont Windows jew magħżula fl-Issettjar", "Effetti tal-ħoss", "Kontrolli bil-maws, bil-mess u bit-tastiera", "Disponibbli f'39 lingwa", "Jaħdem offline"],
+    "keywords": ["puzzle", "network", "loġika", "logħba tal-moħħ", "dawwar il-madum", "offline"]
+  },
+  "nb": {
+    "controls": "Spill med mus, berøring eller tastatur: klikk på en brikke for å rotere den, og høyreklikk på den (eller trykk L) for å låse den på plass. Ingen reklame, ingen sporing og ingen datainnsamling.",
+    "short": "Roter kabelbrikkene slik at alle datamaskinene kobles til serveren. Et avslappende nettverkspuslespill med fem vanskelighetsgrader, fra Nybegynner til Vanvittig.",
+    "features": ["Fem vanskelighetsgrader, fra Nybegynner til Vanvittig", "Temaene Retro og Moderne", "Lys og mørk modus, etter Windows eller valgt i Innstillinger", "Lydeffekter", "Styring med mus, berøring og tastatur", "Tilgjengelig på 39 språk", "Fungerer uten nett"],
+    "keywords": ["puslespill", "nettverk", "logikk", "hjernetrim", "roter brikker", "frakoblet"]
+  },
+  "nl": {
+    "controls": "Speel met muis, aanraking of toetsenbord: klik op een tegel om hem te draaien en klik er met de rechtermuisknop op (of druk op L) om hem vast te zetten. Geen advertenties, geen tracking en geen gegevensverzameling.",
+    "short": "Draai de kabeltegels zodat elke computer met de server verbonden is. Een ontspannende netwerkpuzzel met vijf moeilijkheidsgraden, van Beginner tot Waanzinnig.",
+    "features": ["Vijf moeilijkheidsgraden, van Beginner tot Waanzinnig", "Thema's Retro en Modern", "Lichte en donkere modus, volgens Windows of gekozen in Instellingen", "Geluidseffecten", "Bediening met muis, aanraking en toetsenbord", "Beschikbaar in 39 talen", "Werkt offline"],
+    "keywords": ["puzzel", "netwerk", "logica", "breinbreker", "tegels draaien", "offline"]
+  },
+  "pl": {
+    "controls": "Graj myszą, dotykiem lub klawiaturą: kliknij płytkę, aby ją obrócić, a kliknij ją prawym przyciskiem (lub naciśnij L), aby ją zablokować. Bez reklam, bez śledzenia i bez zbierania danych.",
+    "short": "Obracaj płytki z kablami, aby połączyć każdy komputer z serwerem. Relaksująca łamigłówka sieciowa z pięcioma poziomami trudności, od Nowicjusza do Szaleńca.",
+    "features": ["Pięć poziomów trudności, od Nowicjusza do Szaleńca", "Motywy Retro i Nowoczesny", "Tryb jasny i ciemny, zgodnie z Windows lub wybrany w Ustawieniach", "Efekty dźwiękowe", "Sterowanie myszą, dotykiem i klawiaturą", "Dostępna w 39 językach", "Działa offline"],
+    "keywords": ["łamigłówka", "sieć", "logika", "zagadka", "obracanie płytek", "offline"]
+  },
+  "pt": {
+    "controls": "Joga com o rato, toque ou teclado: clica numa peça para a rodar e clica nela com o botão direito (ou prime L) para a bloquear no lugar. Sem anúncios, sem rastreio e sem recolha de dados.",
+    "short": "Roda as peças de cabo para ligar todos os computadores ao servidor. Um puzzle de redes relaxante com cinco níveis de dificuldade, de Novato a Insano.",
+    "features": ["Cinco níveis de dificuldade, de Novato a Insano", "Temas Retro e Moderno", "Modo claro e escuro, de acordo com o Windows ou escolhido nas Definições", "Efeitos sonoros", "Controlos com rato, toque e teclado", "Disponível em 39 idiomas", "Funciona offline"],
+    "keywords": ["puzzle", "rede", "lógica", "quebra-cabeças", "rodar peças", "offline"]
+  },
+  "ro": {
+    "controls": "Joacă cu mouse-ul, prin atingere sau cu tastatura: dă clic pe o piesă pentru a o roti și clic dreapta pe ea (sau apasă L) pentru a o bloca. Fără reclame, fără urmărire și fără colectare de date.",
+    "short": "Rotește piesele cu cabluri pentru a conecta fiecare calculator la server. Un puzzle de rețea relaxant, cu cinci niveluri de dificultate, de la Începător la Nebunie.",
+    "features": ["Cinci niveluri de dificultate, de la Începător la Nebunie", "Temele Retro și Modern", "Mod luminos și întunecat, după Windows sau ales din Setări", "Efecte sonore", "Control cu mouse-ul, prin atingere și cu tastatura", "Disponibil în 39 de limbi", "Funcționează offline"],
+    "keywords": ["puzzle", "rețea", "logică", "joc de logică", "rotire piese", "offline"]
+  },
+  "ru": {
+    "controls": "Играйте мышью, касаниями или с клавиатуры: щёлкните по плитке, чтобы повернуть её, и щёлкните правой кнопкой (или нажмите L), чтобы закрепить её на месте. Без рекламы, без отслеживания и без сбора данных.",
+    "short": "Поворачивайте плитки с кабелями, чтобы подключить каждый компьютер к серверу. Спокойная сетевая головоломка с пятью уровнями сложности — от «Новичка» до «Безумия».",
+    "features": ["Пять уровней сложности — от «Новичка» до «Безумия»", "Темы «Ретро» и «Современная»", "Светлый и тёмный режим — как в Windows или на выбор в Настройках", "Звуковые эффекты", "Управление мышью, касаниями и клавиатурой", "Доступна на 39 языках", "Работает офлайн"],
+    "keywords": ["головоломка", "сеть", "логика", "игра для ума", "поворот плиток", "офлайн"]
+  },
+  "sk": {
+    "controls": "Hrajte myšou, dotykom alebo klávesnicou: kliknutím dielik otočíte a kliknutím pravým tlačidlom (alebo klávesom L) ho zamknete na mieste. Žiadne reklamy, žiadne sledovanie a žiadny zber údajov.",
+    "short": "Otáčajte dieliky s káblami a pripojte každý počítač k serveru. Oddychový sieťový hlavolam s piatimi úrovňami obtiažnosti, od Nováčik po Šialený.",
+    "features": ["Päť úrovní obtiažnosti, od Nováčik po Šialený", "Motívy Retro a Moderný", "Svetlý a tmavý režim podľa Windows alebo zvolený v Nastaveniach", "Zvukové efekty", "Ovládanie myšou, dotykom aj klávesnicou", "Dostupné v 39 jazykoch", "Funguje offline"],
+    "keywords": ["hlavolam", "sieť", "logika", "logická hra", "otáčanie dielikov", "offline"]
+  },
+  "sl": {
+    "controls": "Igrajte z miško, dotikom ali tipkovnico: kliknite ploščico, da jo zavrtite, in jo kliknite z desnim gumbom (ali pritisnite L), da jo zaklenete na mestu. Brez oglasov, brez sledenja in brez zbiranja podatkov.",
+    "short": "Vrtite ploščice s kabli, da vsak računalnik povežete s strežnikom. Sproščujoča omrežna uganka s petimi stopnjami težavnosti, od Začetnik do Noro.",
+    "features": ["Pet stopenj težavnosti, od Začetnik do Noro", "Temi Retro in Moderno", "Svetli in temni način, po Windows ali izbran v Nastavitvah", "Zvočni učinki", "Upravljanje z miško, dotikom in tipkovnico", "Na voljo v 39 jezikih", "Deluje brez povezave"],
+    "keywords": ["uganka", "omrežje", "logika", "miselna igra", "vrtenje ploščic", "brez povezave"]
+  },
+  "sv": {
+    "controls": "Spela med mus, pekskärm eller tangentbord: klicka på en bricka för att vrida den och högerklicka på den (eller tryck L) för att låsa den på plats. Inga annonser, ingen spårning och ingen datainsamling.",
+    "short": "Vrid kabelbrickorna så att varje dator ansluts till servern. Ett avkopplande nätverkspussel med fem svårighetsnivåer, från Nybörjare till Galen.",
+    "features": ["Fem svårighetsnivåer, från Nybörjare till Galen", "Teman Retro och Modern", "Ljust och mörkt läge, enligt Windows eller valt i Inställningar", "Ljudeffekter", "Styrning med mus, pekskärm och tangentbord", "Finns på 39 språk", "Fungerar offline"],
+    "keywords": ["pussel", "nätverk", "logik", "hjärngympa", "vrid brickor", "offline"]
+  },
+  "tr": {
+    "controls": "Fare, dokunma veya klavyeyle oynayın: bir karoyu döndürmek için tıklayın, yerine kilitlemek için sağ tıklayın (veya L tuşuna basın). Reklam yok, izleme yok ve veri toplama yok.",
+    "short": "Her bilgisayarı sunucuya bağlamak için kablo karolarını döndürün. Acemi'den Çılgın'a beş zorluk seviyesi olan rahatlatıcı bir ağ bulmacası.",
+    "features": ["Acemi'den Çılgın'a beş zorluk seviyesi", "Retro ve Modern temalar", "Windows'a uyan ya da Ayarlar'dan seçilen açık ve koyu mod", "Ses efektleri", "Fare, dokunma ve klavye kontrolleri", "39 dilde kullanılabilir", "Çevrimdışı çalışır"],
+    "keywords": ["bulmaca", "ağ", "mantık", "zekâ oyunu", "karo döndürme", "çevrimdışı"]
+  },
+  "uk": {
+    "controls": "Грайте мишею, дотиком або з клавіатури: клацніть плитку, щоб повернути її, і клацніть правою кнопкою (або натисніть L), щоб закріпити її на місці. Без реклами, без стеження і без збирання даних.",
+    "short": "Повертайте плитки з кабелями, щоб під'єднати кожен комп'ютер до сервера. Спокійна мережева головоломка з п'ятьма рівнями складності — від «Новачка» до «Божевілля».",
+    "features": ["П'ять рівнів складності — від «Новачка» до «Божевілля»", "Теми «Ретро» і «Сучасна»", "Світлий і темний режим — як у Windows або на вибір у Налаштуваннях", "Звукові ефекти", "Керування мишею, дотиком і клавіатурою", "Доступна 39 мовами", "Працює офлайн"],
+    "keywords": ["головоломка", "мережа", "логіка", "гра для розуму", "поворот плиток", "офлайн"]
+  },
+  "vi": {
+    "controls": "Chơi bằng chuột, cảm ứng hoặc bàn phím: nhấp vào một ô để xoay, nhấp chuột phải (hoặc nhấn L) để khóa ô tại chỗ. Không quảng cáo, không theo dõi và không thu thập dữ liệu.",
+    "short": "Xoay các ô cáp để kết nối mọi máy tính với máy chủ. Trò chơi giải đố mạng thư giãn với năm cấp độ khó, từ Tập sự đến Điên rồ.",
+    "features": ["Năm cấp độ khó, từ Tập sự đến Điên rồ", "Giao diện Cổ điển và Hiện đại", "Chế độ sáng và tối, theo Windows hoặc chọn trong Cài đặt", "Hiệu ứng âm thanh", "Điều khiển bằng chuột, cảm ứng và bàn phím", "Có sẵn 39 ngôn ngữ", "Chơi ngoại tuyến"],
+    "keywords": ["giải đố", "mạng", "logic", "trò chơi trí tuệ", "xoay ô", "ngoại tuyến"]
+  },
+  "zh": {
+    "controls": "可使用鼠标、触摸或键盘游玩：点击方块即可旋转，右键点击（或按 L 键）即可将其锁定。无广告、无跟踪、不收集任何数据。",
+    "short": "旋转线缆方块，把每台电脑都连接到服务器。一款轻松的网络益智游戏，提供从新手到疯狂的五种难度。",
+    "features": ["从新手到疯狂的五种难度", "复古和现代两种主题", "浅色和深色模式，跟随 Windows 或在设置中选择", "音效", "支持鼠标、触摸和键盘操作", "支持 39 种语言", "可离线游玩"],
+    "keywords": ["益智", "网络", "逻辑", "烧脑", "旋转方块", "离线"]
+  },
+  "zh-Hant": {
+    "controls": "可使用滑鼠、觸控或鍵盤遊玩：點擊方塊即可旋轉，按右鍵（或按 L 鍵）即可將其鎖定。無廣告、無追蹤，也不收集任何資料。",
+    "short": "旋轉線纜方塊，把每台電腦都連接到伺服器。一款輕鬆的網路益智遊戲，提供從新手到瘋狂的五種難度。",
+    "features": ["從新手到瘋狂的五種難度", "復古與現代兩種主題", "淺色與深色模式，跟隨 Windows 或在設定中選擇", "音效", "支援滑鼠、觸控與鍵盤操作", "支援 39 種語言", "可離線遊玩"],
+    "keywords": ["益智", "網路", "邏輯", "燒腦", "旋轉方塊", "離線"]
+  }
+}
