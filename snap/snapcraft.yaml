@@ -71,7 +71,7 @@ parts:
       rustup default stable
       npm ci
       npm run build
-      python3 windows/make_assets.py public/assets/logo.png "$CRAFT_PART_BUILD/build/windows/Assets" src-tauri/icons/icon.ico
+      /usr/bin/python3 windows/make_assets.py public/assets/logo.png "$CRAFT_PART_BUILD/build/windows/Assets" src-tauri/icons/icon.ico
       npx --yes @tauri-apps/cli@2.13.0 build --no-bundle
 
       install -Dm755 src-tauri/target/release/scrambled-net "$CRAFT_PART_INSTALL/usr/bin/scrambled-net"
