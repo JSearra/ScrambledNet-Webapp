@@ -54,25 +54,33 @@ Each language is one file in `src/locales/<code>.json`. To add or fix one, copy 
 
 ## Microsoft Store (Windows) Publication
 
-The Windows version is the PWA wrapped in an MSIX package with [PWABuilder](https://www.pwabuilder.com). The package loads the deployed site, so web updates reach Store users without a new submission. Only manifest, icon or listing changes need a resubmission.
+The Windows version is a small [Tauri](https://tauri.app) app (`src-tauri/`) that shows the web build (`dist/`) in a WebView2 window. The game files are embedded in the executable, so it works offline from the first start. Store users get changes only through a new submission.
+
+The GitHub Actions workflow `.github/workflows/windows-msix.yml` builds the Store package on every `v*` tag, on manual runs (**Actions → Windows MSIX → Run workflow**), and on branch pushes that change the Windows build:
+1. builds the web app and generates the package images and app icon from `public/assets/logo.png` (`windows/make_assets.py`),
+2. builds `scrambled-net.exe` for x64 and arm64,
+3. packs them with the manifest `windows/AppxManifest.xml` into an unsigned `ScrambledNet_<version>.0.msixbundle` (`windows/package.ps1`); the Store signs it,
+4. installs a test-signed copy on the runner, starts it and saves a screenshot.
+
+Download the bundle from the run's **ScrambledNet-msixbundle** artifact. The version comes from `package.json`, so bump it for every submission.
 
 ### Prerequisites
-- The site is deployed over HTTPS (Netlify, see `netlify.toml`) at a stable URL. The package is tied to that URL.
-- The web manifest (`vite.config.js`) provides an `id`, `categories`, `any` and `maskable` icons (`public/assets/icon-*.png`) and `wide`/`narrow` screenshots (`public/screenshots/`).
+- **Partner Center**: a product with the reserved name "Scrambled Net". Its *Package/Identity Name*, *Publisher ID* (`CN=...`) and *Publisher display name* (Product management → Product identity) are in `windows/AppxManifest.xml`.
 - The privacy policy is served at `<site>/privacy.html` (source: `public/privacy.html`) and linked from the in-game Instructions screen.
+- Windows 10 1809 or later with the WebView2 runtime (built into Windows 11 and installed with Edge on Windows 10).
 
-### Steps
-1. **Partner Center**: Register at [partner.microsoft.com](https://partner.microsoft.com/dashboard) (Microsoft Store program) and **reserve the app name** "Scrambled Net".
-2. In the app's **Product management → Product identity**, copy the *Package/Identity Name*, *Publisher ID* (`CN=...`) and *Publisher display name*.
-3. **Package**: Open [pwabuilder.com](https://www.pwabuilder.com), enter the deployed URL, then **Package for stores → Windows**. Paste the three identity values and set the version (e.g. `1.1.0.0`, increase it for every resubmission).
-4. **Test**: Install the test package from the downloaded zip (see its README) and check that the game works offline.
-5. **Submit** a new submission in Partner Center:
+### Submitting
+1. Run the workflow (or push the version tag) and download the `.msixbundle` artifact.
+2. In Partner Center, create a new submission:
    - **Category**: Games → Puzzle & trivia
    - **Age ratings**: Complete the IARC questionnaire (no violence, no user interaction, no data collection)
    - **Privacy policy URL**: `<site>/privacy.html`
    - **Store listing**: Description from `fastlane/metadata/android/en-US/`, screenshots from `public/screenshots/wide-*.png` (1366×768)
-   - **Packages**: Upload the `.msixbundle` from PWABuilder
-6. Submit for certification (usually a few hours to a few days).
+   - **Packages**: Upload the `.msixbundle`. Partner Center asks why the app needs the `runFullTrust` capability: it is a desktop (Win32) app that shows the game in a WebView2 window.
+3. Submit for certification (usually a few hours to a few days).
+
+### Building locally
+On Windows with Node, Rust, Python (with Pillow) and the Windows SDK, run the commands at the top of `windows/package.ps1`, then the script. On macOS or Linux, `python windows/make_assets.py public/assets/logo.png build/windows/Assets src-tauri/icons/icon.ico` followed by `npx @tauri-apps/cli build --no-bundle` builds a desktop app for testing.
 
 ### Regenerating screenshots
 Run `npm run build && npx vite preview`, set the browser viewport to 1366×768 (or 720×1280 for the narrow one), and capture the start screen and a game in progress into `public/screenshots/` with the same file names.
