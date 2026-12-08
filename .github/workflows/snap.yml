@@ -2,7 +2,8 @@ name: Snap
 
 # Builds the Snap Store package for amd64 and arm64, installs it and checks that it
 # starts. On version tags it is also released to the stable channel, once the
-# SNAPCRAFT_STORE_CREDENTIALS secret is set (from `snapcraft export-login`).
+# SNAPCRAFT_STORE_CREDENTIALS secret is set (from `snapcraft export-login`). A manual
+# run releases to the channel given in its `release` input, if any.
 on:
   push:
     tags: ['v*']
@@ -13,6 +14,12 @@ on:
       - 'src-tauri/**'
       - '.github/workflows/snap.yml'
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Snap Store channel to release to (stable, candidate, beta or edge); empty to only build'
+        type: choice
+        options: ['', stable, candidate, beta, edge]
+        default: ''
 
 permissions:
   contents: read
@@ -78,11 +85,11 @@ jobs:
         id: store
         run: echo "configured=${{ secrets.SNAPCRAFT_STORE_CREDENTIALS != '' }}" >> "$GITHUB_OUTPUT"
 
-      - name: Release to the Snap Store (version tags only)
-        if: startsWith(github.ref, 'refs/tags/v') && steps.store.outputs.configured == 'true'
+      - name: Release to the Snap Store
+        if: steps.store.outputs.configured == 'true' && (startsWith(github.ref, 'refs/tags/v') || inputs.release != '')
         uses: snapcore/action-publish@v1
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
         with:
           snap: ${{ steps.build.outputs.snap }}
-          release: stable
+          release: ${{ inputs.release || 'stable' }}
