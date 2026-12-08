@@ -64,6 +64,9 @@ parts:
       - libwebkit2gtk-4.1-0
     override-build: |
       set -eu
+      # The gnome extension points LD_LIBRARY_PATH at the GNOME SDK's libc, which
+      # breaks the rustup and node binaries; compiling and linking don't need it.
+      unset LD_LIBRARY_PATH
       craftctl set version="$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
       rustup default stable
       npm ci
