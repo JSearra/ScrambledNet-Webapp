@@ -40,15 +40,16 @@ jobs:
           set -eu
           sudo snap install --dangerous "${{ steps.build.outputs.snap }}"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb imagemagick dbus >/dev/null
+          sudo apt-get install -y -qq xvfb imagemagick dbus-user-session >/dev/null
           Xvfb :99 -screen 0 1280x800x24 &
           export DISPLAY=:99
+          # The job runs inside a system service, and snap run only starts apps from a
+          # user session: start the runner user's systemd manager and use its scope.
+          sudo loginctl enable-linger "$USER"
           export XDG_RUNTIME_DIR="/run/user/$(id -u)"
-          sudo mkdir -p "$XDG_RUNTIME_DIR"
-          sudo chown "$(id -u):$(id -g)" "$XDG_RUNTIME_DIR"
-          chmod 700 "$XDG_RUNTIME_DIR"
-          sleep 2
-          dbus-run-session -- snap run scrambled-net > app.log 2>&1 &
+          for _ in $(seq 30); do [ -S "$XDG_RUNTIME_DIR/bus" ] && break; sleep 1; done
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          systemd-run --user --scope --quiet snap run scrambled-net > app.log 2>&1 &
           sleep 30
           import -window root "smoke-test-${{ matrix.arch }}.png"
           cat app.log
